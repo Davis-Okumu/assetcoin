@@ -1,0 +1,230 @@
+Token_based_App/lib/
+│
+├── main.dart                           # ✅ Entry point with provider setup
+├── app.dart                            # ✅ App root + routes + theme
+│
+├── config/                             # Configuration files
+│   ├── env.dart                        #  - API URLs, backend endpoints
+│   ├── constants.dart                  #  - Strings, keys, static values
+│   ├── routes.dart                     #  - Named route definitions
+│   └── app_config.dart                 #  - Runtime configuration
+│
+├── models/                             # Data models
+│   ├── user.dart                       # ✅ DONE - User model
+│   ├── asset.dart                      # ⭐ NEEDED - Asset model
+│   ├── token.dart                      # ⭐ NEEDED - Token model
+│   ├── transaction.dart                # ⭐ NEEDED - Transaction model
+│   ├── block.dart                      # ⭐ NEEDED - Blockchain-like block
+│   ├── notification_model.dart         # ⭐ NEEDED - Notification model
+│   ├── wallet.dart                     # ⭐ NEEDED - Wallet model
+│   ├── kyc_document.dart               # ⭐ NEEDED - KYC document model
+│   ├── trade.dart                      # ⭐ NEEDED - Trading model
+│   └── api_response.dart               # ⭐ NEW - Standard API response wrapper
+│
+├── controllers/                        # State management (Business logic)
+│   ├── auth_controller.dart            #  - Authentication logic
+│   ├── asset_controller.dart           #  - Asset management
+│   ├── token_controller.dart           #  - Token operations
+│   ├── transaction_controller.dart     #  - Transaction handling
+│   ├── notification_controller.dart    #  - Notification state
+│   ├── wallet_controller.dart          #  - Wallet operations
+│   ├── trading_controller.dart         #  - Trading marketplace
+│   ├── kyc_controller.dart             #  - KYC verification
+│   └── theme_controller.dart           #  Dark/light mode
+│
+├── repositories/                       # Data access abstraction
+│   ├── user_repository.dart            # ⭐ NEEDED - User data access
+│   ├── asset_repository.dart           # ⭐ NEEDED - Asset data access
+│   ├── token_repository.dart           # ⭐ NEEDED - Token data access
+│   ├── block_repository.dart           # ⭐ NEEDED - Block chain queries
+│   ├── transaction_repository.dart     # ⭐ NEEDED - Transaction queries
+│   ├── notification_repository.dart    # ⭐ NEEDED - Notification queries
+│   └── wallet_repository.dart          # ⭐ NEEDED - Wallet queries
+|-- routes/
+|-- |__app_routes.dart
+|-- |__ app_pages.dart
+│
+├── services/                           # External services
+│   ├── api_service.dart                #  - REST client
+│   ├── auth_service.dart               #   - Authentication API
+│   ├── asset_service.dart              # - Asset API calls
+│   ├── token_service.dart              #  - Token API calls
+│   ├── wallet_service.dart             #  - Wallet API calls
+│   ├── transaction_service.dart        #  - Transaction API
+│   ├── notification_service.dart       #  - Notification API
+│   ├── trading_service.dart            #  - Trading API
+│   ├── kyc_service.dart                #  - KYC verification API
+│   ├── db_service.dart                 #  - Local SQLite/Hive
+│   ├── block_service.dart              # - Block validation
+│   ├── cache_service.dart              # - Caching strategy
+│   ├── image_service.dart              # - Image upload/compression
+│   ├── biometric_service.dart          #  - Fingerprint/Face ID
+│   └── analytics_service.dart          #  - Analytics tracking
+|   |__validation_service.dart
+|   |__ file_upload_service.dart
+│
+├── views/                              # UI screens
+│   ├── splash/
+│   │   └── splash_screen.dart          # ⭐ NEEDED - Initial loading screen
+│   │
+│   ├── welcome/
+│   │   └── welcome_page.dart           # ⭐ NEEDED - Onboarding/welcome
+│   │
+│   ├── auth/
+│   │   ├── login_page.dart             # ✅ DONE - Login screen
+│   │   ├── signup_page.dart            # ⭐ NEEDED - Registration screen
+│   │   ├── otp_verification_page.dart  # ⭐ NEEDED - OTP verification
+│   │   ├── forgot_password_page.dart   # ⭐ NEEDED - Forgot password
+│   │   └── reset_password_page.dart    # ⭐ NEEDED - Reset password
+│   │
+│   ├── home/
+│   │   ├── home_screen.dart            # ⭐ NEEDED - Main dashboard
+│   │   ├── dashboard_page.dart         # ⭐ NEEDED - Statistics/overview
+│   │   └── news_feed_widget.dart       # ⭐ NEW - News and updates
+│   │
+│   ├── wallet/
+│   │   ├── wallet_page.dart            # ⭐ NEEDED - Wallet overview
+│   │   ├── transaction_history_page.dart # ⭐ NEEDED - Transaction list
+│   │   ├── transaction_detail_page.dart  # ⭐ NEEDED - Single transaction
+│   │   ├── deposit_page.dart           # ⭐ NEW - Deposit funds
+│   │   └── withdraw_page.dart          # ⭐ NEW - Withdraw funds
+│   │
+│   ├── assets/
+│   │   ├── assets_page.dart            # ⭐ NEEDED - Asset list
+│   │   ├── asset_detail_page.dart      # ⭐ NEEDED - Single asset view
+│   │   ├── asset_upload_page.dart      # ⭐ NEEDED - Upload new asset
+│   │   ├── asset_edit_page.dart        # ⭐ NEW - Edit existing asset
+│   │   └── asset_status_page.dart      # ⭐ NEW - Approval status tracking
+│   │
+│   ├── trading/
+│   │   ├── trading_page.dart           # ⭐ NEEDED - Marketplace
+│   │   ├── token_detail_page.dart      # ⭐ NEEDED - Token information
+│   │   ├── buy_token_page.dart         # ⭐ NEEDED - Purchase tokens
+│   │   ├── sell_token_page.dart        # ⭐ NEEDED - Sell tokens
+│   │   └── order_history_page.dart     # ⭐ NEW - Trading history
+│   │
+│   ├── notifications/
+│   │   ├── notifications_page.dart     # ⭐ NEEDED - Notification list
+│   │   └── notification_detail_page.dart # ⭐ NEW - Single notification
+│   │
+│   ├── profile/
+│   │   ├── profile_page.dart           # ⭐ NEEDED - User profile
+│   │   ├── edit_profile_page.dart      # ⭐ NEEDED - Edit profile
+│   │   └── kyc_verification_page.dart  # ⭐ NEW - KYC upload
+│   │
+│   ├── settings/
+│   │   ├── settings_page.dart          # ⭐ NEEDED - Settings menu
+│   │   ├── account_settings_page.dart  # ⭐ NEEDED - Account settings
+│   │   ├── notification_settings_page.dart # ⭐ NEEDED - Notification prefs
+│   │   ├── security_settings_page.dart # ⭐ NEW - Security options
+│   │   ├── change_password_page.dart   # ⭐ NEEDED - Password change
+│   │   ├── privacy_settings_page.dart  # ⭐ NEW - Privacy options
+│   │   └── about_page.dart             # ⭐ NEW - App info
+│   │
+│   └── help/
+│       ├── help_page.dart              # ⭐ NEEDED - Help center
+│       ├── faq_page.dart               # ⭐ NEEDED - FAQs
+│       ├── tutorial_page.dart          # ⭐ NEW - Tutorials
+│       └── contact_support_page.dart   # ⭐ NEW - Contact form
+│
+├── widgets/                            # Reusable components
+│   ├── buttons/
+│   │   ├── custom_button.dart          # ⭐ NEEDED - Primary button
+│   │   ├── outline_button.dart         # ⭐ NEW - Outline button
+│   │   ├── icon_button.dart            # ⭐ NEW - Icon button
+│   │   └── loading_button.dart         # ⭐ NEW - Button with loader
+│   │
+│   ├── cards/
+│   │   ├── asset_card.dart             # ⭐ NEEDED - Asset list item
+│   │   ├── token_card.dart             # ⭐ NEEDED - Token list item
+│   │   ├── block_card.dart             # ⭐ NEEDED - Block info display
+│   │   ├── transaction_card.dart       # ⭐ NEW - Transaction item
+│   │   ├── wallet_card.dart            # ⭐ NEW - Wallet summary
+│   │   └── notification_card.dart      # ⭐ NEEDED - Notification item
+│   │
+│   ├── forms/
+│   │   ├── text_input.dart             # ⭐ NEEDED - Text field
+│   │   ├── password_input.dart         # ⭐ NEEDED - Password field
+│   │   ├── phone_input.dart            # ⭐ NEW - Phone field
+│   │   ├── email_input.dart            # ⭐ NEW - Email field
+│   │   ├── number_input.dart           # ⭐ NEW - Number field
+│   │   ├── dropdown_input.dart         # ⭐ NEW - Dropdown
+│   │   ├── date_picker_input.dart      # ⭐ NEW - Date picker
+│   │   └── file_picker_input.dart      # ⭐ NEW - File upload
+│   │
+│   ├── dialogs/
+│   │   ├── confirmation_dialog.dart    # ⭐ NEW - Confirm actions
+│   │   ├── error_dialog.dart           # ⭐ NEW - Error messages
+│   │   ├── success_dialog.dart         # ⭐ NEW - Success messages
+│   │   ├── loading_dialog.dart         # ⭐ NEW - Loading overlay
+│   │   └── info_dialog.dart            # ⭐ NEW - Info messages
+│   │
+│   ├── loaders/
+│   │   ├── circular_loader.dart        # ⭐ NEW - Circular progress
+│   │   ├── linear_loader.dart          # ⭐ NEW - Linear progress
+│   │   ├── shimmer_loader.dart         # ⭐ NEW - Shimmer effect
+│   │   └── skeleton_loader.dart        # ⭐ NEW - Skeleton screens
+│   │
+│   ├── empty_states/
+│   │   ├── empty_asset_state.dart      # ⭐ NEW - No assets
+│   │   ├── empty_notification_state.dart # ⭐ NEW - No notifications
+│   │   ├── empty_transaction_state.dart # ⭐ NEW - No transactions
+│   │   └── no_internet_state.dart      # ⭐ NEW - Connection error
+│   │
+│   ├── common/
+│   │   ├── app_bar_widget.dart         # ⭐ NEW - Custom app bar
+│   │   ├── bottom_nav_bar.dart         # ⭐ NEW - Bottom navigation
+│   │   ├── search_bar.dart             # ⭐ NEW - Search input
+│   │   ├── filter_chip.dart            # ⭐ NEW - Filter chips
+│   │   ├── status_badge.dart           # ⭐ NEW - Status indicators
+│   │   ├── avatar_widget.dart          # ⭐ NEW - User avatar
+│   │   ├── image_viewer.dart           # ⭐ NEW - Full screen image
+│   │   └── refresh_indicator.dart      # ⭐ NEW - Pull to refresh
+│   │
+│   └── charts/
+│       ├── balance_chart.dart          # ⭐ NEW - Balance over time
+│       ├── asset_distribution_chart.dart # ⭐ NEW - Asset pie chart
+│       └── transaction_chart.dart      # ⭐ NEW - Transaction graph
+│
+├── utils/                              # Helper utilities
+│   ├── validators.dart                 # ⭐ NEEDED - Form validation
+│   ├── formatters.dart                 # ⭐ NEEDED - Text formatting
+│   ├── secure_storage.dart             # ✅ DONE - Secure storage
+│   ├── permission_handler.dart         # ✅ DONE - Permission requests
+│   ├── logger.dart                     # ⭐ NEEDED - Logging utility
+│   ├── date_helper.dart                # ⭐ NEW - Date formatting
+│   ├── currency_helper.dart            # ⭐ NEW - Currency formatting
+│   ├── hash_helper.dart                # ⭐ NEW - Hash generation (for blocks)
+│   ├── image_helper.dart               # ⭐ NEW - Image compression
+│   ├── network_helper.dart             # ⭐ NEW - Network status
+│   ├── debouncer.dart                  # ⭐ NEW - Debounce searches
+│   └── extensions.dart                 # ⭐ NEW - Dart extensions
+│
+├── middleware/                         # ⭐ NEW FOLDER - Route guards
+│   ├── auth_middleware.dart            # Check if user is authenticated
+│   └── kyc_middleware.dart             # Check if KYC is verified
+│
+├── themes/                             # Theming
+│   ├── app_theme.dart                  # ⭐ NEEDED - Theme configuration
+│   ├── colors.dart                     # ⭐ NEEDED - Color palette
+│   ├── text_styles.dart                # ⭐ NEW - Text styles
+│   ├── dimensions.dart                 # ⭐ NEW - Spacing/sizing
+│   └── dark_theme.dart                 # ⭐ NEW - Dark mode theme
+│
+├── l10n/                               # ⭐ NEW FOLDER - Localization
+│   ├── app_en.arb                      # English translations
+│   └── app_sw.arb                      # Swahili translations
+│
+└── exceptions/                         # ⭐ NEW FOLDER - Custom exceptions
+    ├── api_exception.dart              # API errors
+    ├── auth_exception.dart             # Auth errors
+    ├── network_exception.dart          # Network errors
+    └── validation_exception.dart       # Validation errors
+
+# 1. Models (asset, token, transaction, block, wallet, notification)
+# 2. Services (asset, token, wallet, transaction, trading, kyc)
+# 3. Controllers (asset, token, wallet, transaction, trading)
+# 4. Core UI screens (welcome, signup, OTP, home, wallet, assets)
+# 5. Reusable widgets (buttons, cards, forms, dialogs)
+# 6. Supporting utilities (validators, formatters, helpers)
+# 7. Advanced features (charts, biometric, analytics)

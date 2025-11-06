@@ -1,0 +1,90 @@
+1. Welcome / Loading Screen
+Displays app logo + short tagline (“Unlock the value of your assets securely”).
+Loading animation.
+Navigation:
+If already logged in → Homepage
+If not logged in → Login Page
+2. Login Page
+Logo centered at the top.
+Welcome message (“Welcome back, please log in”).
+Input fields:
+Email or Phone Number
+Password
+Buttons/Links:
+Login
+Forgot Password?
+"New here? Sign up" link
+Optional: Biometric login (fingerprint/face ID).
+2.1 Sign Up Page
+Logo centered at the top.
+Welcome message (“Create your account to get started”).
+Input fields:
+First Name
+Last Name
+National ID Number
+Phone Number
+Email Address
+Password + Confirm Password
+Verification: Code (OTP) sent to email/phone for confirmation.
+Note: Clear guidance on why National ID is required (KYC).
+
+3. Homepage
+Displays news, updates, and announcements.
+Quick wallet summary (fiat + token balance).
+Top-right: Notification Icon → Notification Page.
+3.1 Notification Page
+Displays all notifications categorized into:
+New
+Viewed
+Filters available: “System”, “Trading”, “Wallet”.
+4. Wallet Page
+Shows:
+Fiat Balance
+Token Balance
+Total Asset Value (auto-updated with market changes).
+Transaction history (deposits, withdrawals, conversions).
+5. Assets Page
+Displays user’s listed assets.
+Button: Add New Asset → asset Upload Page.
+5.1 Asset Upload Page
+Fields: Asset details, photos, valuation docs.
+Option to save draft before submission.
+Status labels for each submission:
+Pending
+Approved
+Rejected (with reason).
+Admin approval required.
+6. Trading Page
+Marketplace with scrollable list of tokenized assets.
+Options: Buy or Sell tokens.
+Search & filter (by asset type: land, livestock, produce, etc.).
+7. Profile Page
+Profile picture (upload/change/remove).
+Top-right: Settings Icon → Settings Page.
+7.1 Settings Page
+7.1.1 Your Account
+Account Information
+Change Password
+Download Account Data (for transparency)
+Deactivate/Delete Account
+7.1.2 Notifications
+User chooses delivery method:
+Email
+SMS
+In-app
+8. Help & Education (New Addition)
+Short guides for new users:
+“What is Tokenization?”
+“How do I use my assets for liquidity?”
+FAQs & contact support.
+
+This approach is sometimes called a "centralized blockchain" or "blockchain-like ledger system",
+and it’s quite useful when you want traceability, immutability, and token-like records — but without blockchain costs or complexity
+1. The Concept — “Blockchain Logic in SQL”
+You simulate blockchain behavior within your own database by using:
+Immutable transaction records (never delete, only append new ones)
+Hash chains between records
+Timestamps & digital signatures
+Unique asset/token IDs
+Ownership tracking (user → asset → token mapping)
+So instead of minting tokens on Ethereum, you mint logical tokens in SQL.

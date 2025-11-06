@@ -1,0 +1,156 @@
+backend/
+│
+├── package.json
+├── .env.example                # environment variables
+├── server.js                   # entry point
+│
+├── src/
+│   ├── app.js                  # express setup, middlewares
+│
+│   ├── config/                 # configuration files
+│   │   ├── db.js               # MySQL connection pool
+│   │   ├── logger.js
+│   │   └── env.js              # environment variable loader
+│
+│   ├── models/                 # SQL models (using Sequelize/TypeORM/Knex)
+│   │   ├── user.model.js
+│   │   ├── asset.model.js
+│   │   ├── token.model.js
+│   │   ├── transaction.model.js
+│   │   └── block.model.js      # stores blockchain-like hash links
+│
+│   ├── repositories/           # DB access layer
+│   │   ├── user.repo.js
+│   │   ├── asset.repo.js
+│   │   ├── token.repo.js
+│   │   ├── transaction.repo.js
+│   │   └── block.repo.js       # CRUD for blockchain-like records
+│
+│   ├── services/               # business logic
+│   │   ├── auth.service.js
+│   │   ├── user.service.js
+│   │   ├── asset.service.js
+│   │   ├── token.service.js
+│   │   ├── transaction.service.js
+│   │   └── blockchain.service.js    # Simulates blockchain behavior in SQL
+│   │                                # (createBlock, calculateHash, verifyChain)
+│
+│   ├── controllers/            # route handlers
+│   │   ├── auth.controller.js
+│   │   ├── user.controller.js
+    |   |__ notification.controller.js|
+│   │   ├── asset.controller.js
+│   │   ├── token.controller.js
+│   │   ├── transaction.controller.js
+│   │   └── blockchain.controller.js  # exposes endpoints for block verification
+│
+│   ├── routes/                 # express routes
+│   │   ├── auth.routes.js
+│   │   ├── user.routes.js
+│   │   ├── asset.routes.js
+|   |   |__ notification.routes.js
+│   │   ├── token.routes.js
+│   │   ├── transaction.routes.js
+│   │   └── blockchain.routes.js
+│
+│   ├── middlewares/
+│   │   ├── auth.middleware.js  # JWT auth
+│   │   ├── validate.middleware.js
+│   │   └── error.middleware.js
+│
+│   ├── utils/
+│   │   ├── password.js         # hashing
+│   │   ├── jwt.js              # token creation/verification
+│   │   ├── uploader.js         # asset images/docs upload
+│   │   ├── hash.js             # SHA256 hash utility for block chaining
+│   │   └── crypto.js           # (optional) for signatures or block validation
+│
+│   └── migrations/             # DB schema + seeders
+│       ├── 001_create_users.sql
+│       ├── 002_create_assets.sql
+│       ├── 003_create_tokens.sql
+│       ├── 004_create_transactions.sql
+│       └── 005_create_blocks.sql     # defines the SQL blockchain table
+|       |__ runMigration.js
+│
+└── tests/                      # Jest or Mocha tests
+    ├── auth.tests.js
+    ├── asset.tests.js
+    ├── token.tests.js
+    ├── transaction.tests.js
+    └── blockchain.testsS.js    # tests for block creation and chain validation
+
+smart_contracts/                # (optional legacy folder — no longer used)
+│   ├── README.md               # documentation explaining transition to SQL-based chain
+
+Token_based_App/lib/
+│
+├── main.dart                      // Entry point
+├── app.dart                       // App root + routes
+│
+├── config/                        // App-wide configs
+│   ├── env.dart                   // API URLs, backend DB endpoints
+│   └── constants.dart             // Strings, keys, static values
+│
+├── models/                        // Data layer
+│   ├── user.dart
+│   ├── asset.dart
+│   ├── token.dart
+│   ├── transaction.dart
+│   ├── block.dart                 // represents blockchain-like block info
+│   └── notification_model.dart
+│
+├── controllers/                   // Business logic
+│   ├── auth_controller.dart
+│   ├── asset_controller.dart
+│   ├── token_controller.dart
+│   ├── transaction_controller.dart
+│   ├── notification_controller.dart
+│   └── wallet_controller.dart
+│
+├── repositories/                  // Abstract data access
+│   ├── user_repository.dart
+│   ├── asset_repository.dart
+│   ├── token_repository.dart
+│   └── block_repository.dart      // for querying blocks and chain integrity
+│
+├── services/                      // API, Blockchain, Local DB services
+│   ├── api_service.dart           // REST client (backend <-> app)
+│   ├── auth_service.dart          // Signup/Login requests
+│   ├── db_service.dart            // Local SQLite/Hive cache
+│   ├── blockchain_service.dart    // Handles block validation locally
+│   └── notification_service.dart
+│
+├── views/                         // UI layer (screens/pages)
+│   ├── welcome_page.dart
+│   ├── login_page.dart
+│   ├── signup_page.dart
+│   ├── home_screen.dart
+│   ├── dashboard_page.dart
+│   ├── notifications_page.dart
+│   ├── wallet_page.dart
+│   ├── assets_page.dart
+│   ├── asset_upload_page.dart
+│   ├── trading_page.dart
+│   ├── profile_page.dart
+│   └── settings_page.dart
+│
+├── widgets/                       // Reusable UI components
+│   ├── custom_button.dart
+│   ├── asset_card.dart
+│   ├── token_card.dart
+│   ├── block_card.dart            // shows block hash and details
+│   ├── notification_tile.dart
+│   └── form_fields/
+│       ├── text_input.dart
+│       └── password_input.dart
+│
+├── utils/                         // Helpers & formatters
+│   ├── validators.dart
+│   ├── formatters.dart
+│   ├── secure_storage.dart        // Store auth tokens securely
+│   └── logger.dart
+│
+├── themes/                        // Styling
+│   ├── app_theme.dart
+│   └── colors.dart

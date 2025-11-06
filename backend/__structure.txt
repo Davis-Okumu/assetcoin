@@ -1,0 +1,86 @@
+backend/
+│
+├── package.json
+├── .env.example                # environment variables
+├── server.js                   # entry point
+│
+├── src/
+│   ├── app.js                  # express setup, middlewares
+│
+│   ├── config/                 # configuration files
+│   │   ├── db.js               # MySQL connection pool
+│   │   ├── web3.js             # web3/ethers provider + contract ABI
+│   │   └── logger.js
+│
+│   ├── models/                 # SQL models (using Sequelize/TypeORM/Knex)
+│   │   ├── user.model.js
+│   │   ├── asset.model.js
+│   │   ├── token.model.js
+│   │   └── transaction.model.js
+│
+│   ├── repositories/           # DB access layer
+│   │   ├── user.repo.js
+│   │   ├── asset.repo.js
+│   │   ├── token.repo.js
+│   │   └── transaction.repo.js
+│
+│   ├── services/               # business logic
+│   │   ├── auth.service.js
+│   │   ├── user.service.js
+│   │   ├── asset.service.js
+│   │   ├── token.service.js
+│   │   └── blockchain.service.js
+│
+│   ├── controllers/            # route handlers
+│   │   ├── auth.controller.js
+│   │   ├── user.controller.js
+│   │   ├── asset.controller.js
+│   │   ├── token.controller.js
+│   │   └── notification.controller.js
+│
+│   ├── routes/                 # express routes
+│   │   ├── auth.routes.js
+│   │   ├── user.routes.js
+│   │   ├── asset.routes.js
+│   │   ├── token.routes.js
+│   │   └── notification.routes.js
+│
+│   ├── middlewares/
+│   │   ├── auth.middleware.js  # JWT auth
+│   │   ├── validate.middleware.js
+│   │   └── error.middleware.js
+│
+│   ├── utils/
+│   │   ├── password.js         # hashing
+│   │   ├── jwt.js              # token creation/verification
+│   │   └── uploader.js         # asset images/docs upload
+│
+│   └── migrations/             # DB schema + seeders
+│       ├── 001_create_users.sql
+│       ├── 002_create_assets.sql
+│       ├── 003_create_tokens.sql
+│       └── 004_create_transactions.sql
+│
+└── tests/                      # Jest or Mocha tests
+    ├── auth.test.js
+    ├── asset.test.js
+    └── token.test.js
+
+
+Quick notes & next steps
+
+Run migrations: set environment variables (create .env from .env.example), then npm run migrate.
+
+Start dev server: npm run dev.
+
+Database & provider: this code assumes MySQL. For tests you may prefer SQLite or test DB and adjust config/db.js.
+
+Security: do not keep signer private keys in code/env for production. Use a vault or signing service.
+
+Validation: I left validation middleware as a placeholder — plug in joi or yup.
+
+Error handling: unified but simple. Expand with custom error classes if needed.
+
+Uploads: by default saved to disk at UPLOAD_DIR. For production use S3 or other durable storage.
+
+Blockchain: the blockchain.service example assumes a mint function with signature (to, amount) — adjust to your contract.

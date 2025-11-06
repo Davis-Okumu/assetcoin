@@ -1,0 +1,53 @@
+{
+  "@@locale": "sw",
+  "appTitle": "App ya Token",
+  "welcomeTagline": "Fungua thamani ya mali zako kwa usalama",
+  
+  "loginTitle": "Karibu tena, tafadhali ingia",
+  "signupTitle": "Unda akaunti yako kuanza",
+  "forgotPassword": "Umesahau Nenosiri?",
+  "newHereSignUp": "Mpya hapa? Jisajili",
+  "emailOrPhone": "Barua pepe au Nambari ya Simu",
+  "password": "Nenosiri",
+  "confirmPassword": "Thibitisha Nenosiri",
+  "firstName": "Jina la Kwanza",
+  "lastName": "Jina la Mwisho",
+  "nationalId": "Nambari ya Kitambulisho",
+  "phoneNumber": "Nambari ya Simu",
+  "emailAddress": "Barua Pepe",
+  "otpCode": "Nambari ya Uthibitisho (OTP)",
+  
+  "homeTitle": "Nyumbani",
+  "notifications": "Arifa",
+  "wallet": "Mkoba",
+  "assets": "Mali",
+  "trading": "Biashara",
+  "profile": "Profaili",
+  "settings": "Mipangilio",
+  "help": "Msaada & Msaada wa Kirai",
+  
+  "fiatBalance": "Salio la Fiat",
+  "tokenBalance": "Salio la Token",
+  "totalAssetValue": "Jumla ya Thamani ya Mali",
+  "addNewAsset": "Ongeza Mali Mpya",
+  "buyToken": "Nunua Tokeni",
+  "sellToken": "Uza Tokeni",
+  
+  "statusPending": "Inasubiri",
+  "statusApproved": "Imekubaliwa",
+  "statusRejected": "Imekataliwa",
+  
+  "system": "Mfumo",
+  "tradingType": "Biashara",
+  "walletType": "Mkoba",
+  
+  "loading": "Inapakia...",
+  "submit": "Wasilisha",
+  "cancel": "Ghairi",
+  "confirm": "Thibitisha",
+  "error": "Hitilafu",
+  "success": "Mafanikio",
+  "search": "Tafuta",
+  "filter": "Chuja",
+  "logout": "Toka"
+}

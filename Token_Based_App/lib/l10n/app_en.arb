@@ -1,0 +1,53 @@
+{
+  "@@locale": "en",
+  "appTitle": "Token Based App",
+  "welcomeTagline": "Unlock the value of your assets securely",
+  
+  "loginTitle": "Welcome back, please log in",
+  "signupTitle": "Create your account to get started",
+  "forgotPassword": "Forgot Password?",
+  "newHereSignUp": "New here? Sign up",
+  "emailOrPhone": "Email or Phone Number",
+  "password": "Password",
+  "confirmPassword": "Confirm Password",
+  "firstName": "First Name",
+  "lastName": "Last Name",
+  "nationalId": "National ID Number",
+  "phoneNumber": "Phone Number",
+  "emailAddress": "Email Address",
+  "otpCode": "Verification Code (OTP)",
+  
+  "homeTitle": "Home",
+  "notifications": "Notifications",
+  "wallet": "Wallet",
+  "assets": "Assets",
+  "trading": "Trading",
+  "profile": "Profile",
+  "settings": "Settings",
+  "help": "Help & Support",
+  
+  "fiatBalance": "Fiat Balance",
+  "tokenBalance": "Token Balance",
+  "totalAssetValue": "Total Asset Value",
+  "addNewAsset": "Add New Asset",
+  "buyToken": "Buy Token",
+  "sellToken": "Sell Token",
+  
+  "statusPending": "Pending",
+  "statusApproved": "Approved",
+  "statusRejected": "Rejected",
+  
+  "system": "System",
+  "tradingType": "Trading",
+  "walletType": "Wallet",
+  
+  "loading": "Loading...",
+  "submit": "Submit",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "error": "Error",
+  "success": "Success",
+  "search": "Search",
+  "filter": "Filter",
+  "logout": "Logout"
+}

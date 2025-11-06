@@ -1,0 +1,79 @@
+ince your project is about an asset-backed coin app and you just want to demonstrate buy/sell functionality, you don’t need a full production payment setup — a sandbox API is sufficient.
+
+From the Safaricom Developer Portal
+, the best options for demonstration are:
+
+1️⃣ Daraja / M-Pesa API (Sandbox)
+
+Type: Mobile money payments (STK Push, B2C, B2B)
+
+Use case for your demo:
+
+Simulate a “buy” by sending an STK Push to a sandbox test number.
+
+Simulate a “sell” by sending B2C (business-to-customer) payouts.
+
+Advantages:
+
+Realistic mobile money flow.
+
+Sandbox environment allows testing without real money.
+
+Well-documented, lots of examples.
+
+How to use for demo:
+
+Create a Safaricom developer account.
+
+Get consumer key/secret for sandbox.
+
+Use the STK Push endpoint to simulate payments.
+
+Use B2C sandbox endpoint to simulate selling/payout.
+
+2️⃣ Simulation-only approach (simpler for front-end demo)
+
+If you don’t want to integrate M-Pesa, you can create a mock API:
+
+POST /buy → returns a “successful purchase” response.
+
+POST /sell → returns a “successful sale” response.
+
+Why:
+
+No network or API keys required.
+
+Safe for demos.
+
+Easier to integrate with your Flutter frontend.
+
+✅ Recommendation
+
+For a realistic demo: Use M-Pesa Daraja sandbox.
+
+
+backend/
+│
+├── src/
+│   ├── config/
+│   │   ├── mpesa.js                # M-Pesa credentials + token generation
+│   │
+│   ├── services/
+│   │   ├── mpesa.service.js        # STK Push, C2B, B2C logic
+│   │
+│   ├── controllers/
+│   │   ├── mpesa.controller.js     # Endpoint handlers
+│   │
+│   ├── routes/
+│   │   ├── mpesa.routes.js         # /api/mpesa routes
+│   │
+│   ├── middlewares/
+│   │   ├── mpesa.middleware.js     # Verify callbacks signature (optional)
+│   │
+│   ├── utils/
+│   │   └── mpesa_helpers.js        # Helper functions (timestamp, password)
+│
+│   └── webhooks/
+│       ├── mpesa_webhook.js        # For confirmation & validation callbacks
+│
+└── .env                            # DARAJA credentials below
